@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechMentor | Engineering Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #4CAF50;
+            --bg-glow: #e0f7fa;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-main: #2c3e50;
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        body.dark-mode {
+            --primary: #00d2ff;
+            --secondary: #9d50bb;
+            --bg-glow: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-glow);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+        }
+
+        /* Animated Mesh Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.1), transparent);
+            z-index: -1;
+        }
+
+     header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Vertically centers everything in the header */
+    padding: 10px 5%;
+    height: 70px; /* Fixed height ensures consistency across all pages */
+}
+
+.logo-link {
+    display: flex;
+    align-items: center; /* Perfect vertical alignment for logo and text */
+    gap: 12px;           /* Precise spacing between logo and text */
+    text-decoration: none;
+}
+
+.main-logo {
+    height: 45px;        /* Consistent height */
+    width: auto;
+    object-fit: contain;
+    display: block;      /* Removes bottom whitespace common in images */
+}
+
+.portal-title {
+    font-weight: 800;
+    font-size: 1.6rem;
+    line-height: 1;      /* Prevents extra height from line spacing */
+    margin: 0;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #2c3e50, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark-mode .hero-section h1 {
+            background: linear-gradient(to right, #fff, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* The Grid System */
+        .university-card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .university-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .university-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 210, 255, 0.1));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .university-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .university-card:hover::before { opacity: 1; }
+
+        .university-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            z-index: 1;
+        }
+
+        .university-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            z-index: 1;
+        }
+
+        /* Dark Mode Toggle Switch */
+        .theme-toggle {
+            width: 60px;
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .theme-toggle::after {
+            content: "☀️";
+            font-size: 14px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .dark-mode-active { background: var(--primary); }
+        .dark-mode-active::after {
+            content: "🌙";
+            transform: translateX(30px);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            background: rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .university-card-container { grid-template-columns: 1fr; }
+            .container { margin: 15px; padding: 25px 15px; }
+        }
+        .main-logo {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.main-logo:hover {
+    transform: scale(1.1);
+}
+
+/* Ensure the title doesn't wrap awkwardly on small screens */
+.portal-title {
+    white-space: nowrap;
+}
+/* Search Bar Styling */
+.search-box {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(0, 210, 255, 0.2);
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+}
+
+/* Updates Ticker */
+.updates-ticker {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.ticker-label {
+    background: var(--primary);
+    color: white;
+    padding: 8px 15px;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.ticker-content {
+    padding: 0 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ticker-content p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 25s linear infinite;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+     
+@keyframes ticker {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <a href="index.html" class="logo-link">
+            <img src="All You Need. In One Portal.png" 
+                 onerror="this.src='https://placehold.co/40x40/00d2ff/white?text=M'" 
+                 alt="MechMentor Logo" 
+                 class="main-logo">
+            <span class="portal-title">MechMentor</span>
+        </a>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode"></button>
+</header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Engineering Excellence. Simplified.</h1>
+            <p style="margin-bottom: 40px; color: var(--text-color-light); max-width: 700px; margin-left: auto; margin-right: auto;">
+                Access syllabus-curated notes, previous year papers, and technical resources specifically designed for your university.
+            </p>
+        </section>
+        <div class="search-box">
+    <i class="fas fa-search search-icon"></i>  
+    <input type="text" id="uniSearch" placeholder="Search for your University or Board..." onkeyup="searchUniversity()">
+</div>
+
+<div class="updates-ticker">
+    <div class="ticker-label">LATEST</div>
+    <div class="ticker-content">
+        <p>🚀 DBATU Sem 4 Mechanical Notes Uploaded | 📚 MSBTE Summer 2026 Timetable Out | 📝 New PYQs for SPPU Unit 1</p>
+    </div>
+</div>
+
+        <div class="university-card-container">
+            <a href="sppu.html" class="university-card">
+                <img src="sppu logo.png" onerror="this.src='https://placehold.co/100x100/4CAF50/ffffff?text=SPPU';" class="university-logo">
+                <h3 class="university-name">SPPU Pune</h3>
+            </a>
+
+            <a href="kolhapur.html" class="university-card">
+                <img src="kolhapur.png" onerror="this.src='https://placehold.co/100x100/2196F3/ffffff?text=SUK';" class="university-logo">
+                <h3 class="university-name">Shivaji University</h3>
+            </a>
+
+            <a href="dbtao.html" class="university-card">
+                <img src="dbtao.png" onerror="this.src='https://placehold.co/100x100/FF9800/ffffff?text=DBATU';" class="university-logo">
+                <h3 class="university-name">DBATU Lonere</h3>
+            </a>
+
+            <a href="msbte.html" class="university-card">
+                <img src="msbte.png" onerror="this.src='https://placehold.co/100x100/9C27B0/ffffff?text=MSBTE';" class="university-logo">
+                <h3 class="university-name">MSBTE Board</h3>
+            </a>
+
+            <a href="1stcdac.html" class="university-card">
+                <img src="cdac.png" onerror="this.src='https://placehold.co/100x100/00838F/ffffff?text=CDAC';" class="university-logo">
+                <h3 class="university-name">C-DAC Portal</h3>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p style="font-size: 0.9rem; opacity: 0.7;">&copy; 2025 MechMentor. Engineered for Students.</p>
+        <div style="margin-top: 10px;">
+            <a href="#" style="color: inherit; text-decoration: none; margin: 0 10px; font-size: 0.8rem;">Privacy</a>
+            <a href="#" style="color: inherit; text-decoration: none; margin: 0 10px; font-size: 0.8rem;">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        function searchUniversity() {
+    let input = document.getElementById('uniSearch').value.toLowerCase();
+    let cards = document.getElementsByClassName('university-card');
+
+    for (let i = 0; i < cards.length; i++) {
+        let title = cards[i].getElementsByClassName('university-name')[0].innerText.toLowerCase();
+        if (title.includes(input)) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.classList.add('dark-mode-active');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            themeToggle.classList.toggle('dark-mode-active');
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

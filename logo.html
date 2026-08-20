@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MSBTE All Clear Coming Soon</title>
+  <style>
+    /* Import Google Font for a nice readable style */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #ffec00; /* Bright yellow */
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #ffec00;
+      border: 6px solid #e4002b; /* Bright red border */
+      box-sizing: border-box;
+      width: 360px;
+      padding: 24px 20px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: white;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #38488b; /* blue-ish purple */
+      margin: 0 0 28px 0;
+      letter-spacing: 0.05em;
+    }
+
+    .smiley {
+      width: 160px;
+      height: 160px;
+      background: #ffdf7e; /* light yellow */
+      border: 7px solid #000000;
+      border-radius: 50%;
+      position: relative;
+      margin-bottom: 30px;
+      box-shadow:
+        inset 0 6px 15px #ffd966,
+        0 8px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Eyes */
+    .eye {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      background: white;
+      border: 5px solid black;
+      border-radius: 50% / 60%;
+
+      top: 50px;
+      overflow: hidden;
+    }
+
+    .eye.left {
+      left: 35px;
+      transform: rotate(15deg);
+    }
+
+    .eye.right {
+      right: 35px;
+      transform: rotate(-15deg);
+    }
+
+    /* Pupils */
+    .pupil {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: black;
+      border-radius: 50%;
+      top: 14px;
+      left: 4px;
+      /* Eyes looking upward-left */
+    }
+
+    /* Mouth */
+    .mouth {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 115px;
+      height: 70px;
+      border: 7px solid black;
+      border-radius: 0 0 80px 80px / 0 0 100px 100px;
+      background: #60003d;
+      overflow: hidden;
+    }
+
+    .mouth .tongue {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 50px;
+      background: #e995c1;
+      border-radius: 40px 40px 50% 50%;
+    }
+
+    .coming-soon-btn {
+      background-color: #0047ff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 40px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 6px 12px rgba(0, 71, 255, 0.5);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      letter-spacing: 0.07em;
+    }
+
+    .coming-soon-btn:hover,
+    .coming-soon-btn:focus {
+      background-color: #002db3;
+      box-shadow: 0 8px 20px rgba(0, 45, 179, 0.7);
+      outline: none;
+    }
+
+    @media(max-width: 400px){
+      .container {
+        width: 90vw;
+        padding: 20px 12px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .smiley {
+        width: 140px;
+        height: 140px;
+      }
+
+      .eye {
+        width: 34px;
+        height: 43px;
+      }
+
+      .pupil {
+        width: 20px;
+        height: 20px;
+        top: 11px;
+        left: 3px;
+      }
+
+      .mouth {
+        width: 100px;
+        height: 62px;
+      }
+
+      .mouth .tongue {
+        width: 50px;
+        height: 42px;
+      }
+
+      .coming-soon-btn {
+        font-size: 1rem;
+        padding: 12px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="MSBTE All Clear Coming Soon Banner">
+    <div class="logo" aria-label="Logo of Maharashtra State Board of Technical Education Mumbai" role="img" >
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7a4318ca-b2c1-49a0-90f4-926e6b933121.png" alt="Black and white Maharashtra State Board of Technical Education Mumbai official emblem with book and technical education text encircling" onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/188fd312-6b42-4968-afac-0e16621a70e4.png';" />
+    </div>
+    <h1>MSBTE All Clear!!</h1>
+    <div class="smiley" aria-hidden="true">
+      <div class="eye left">
+        <div class="pupil"></div>
+      </div>
+      <div class="eye right">
+        <div class="pupil"></div>
+      </div>
+      <div class="mouth">
+        <div class="tongue"></div>
+      </div>
+    </div>
+    <button class="coming-soon-btn" type="button" aria-label="Coming Soon">Coming Soon..</button>
+  </div>
+</body>
+</html>
+
